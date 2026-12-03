@@ -44,12 +44,25 @@ const SESSION_SECRET =
     ? process.env.STAFF_SESSION_SECRET
     : crypto.randomBytes(32).toString('hex');
 
-const STAFF_ADMIN_EMAIL = (
-  process.env.STAFF_ADMIN_EMAIL?.trim() || 'admin@antimayatre.in'
-).toLowerCase();
+function cleanEnvValue(value: string | undefined): string {
+  if (!value) return '';
+  const trimmed = value.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+function getAdminEmail(): string {
+  return (cleanEnvValue(process.env.STAFF_ADMIN_EMAIL) || 'dhananjaya.m.r479@gmail.com').toLowerCase();
+}
 
 function getEnvPassword(): string {
-  return process.env.STAFF_ADMIN_PASSWORD?.trim() || '';
+  return cleanEnvValue(process.env.STAFF_ADMIN_PASSWORD);
 }
 
 // One-time first-run claimed scrypt hash (used only when STAFF_ADMIN_PASSWORD env var is unset)
@@ -152,7 +165,7 @@ function isAdminConfigured(): boolean {
 
 function verifyAdminCredentials(email: string, password: string): boolean {
   const normalizedEmail = email.trim().toLowerCase();
-  if (!constantTimeCompareStrings(normalizedEmail, STAFF_ADMIN_EMAIL)) {
+  if (!constantTimeCompareStrings(normalizedEmail, getAdminEmail())) {
     return false;
   }
   const envPass = getEnvPassword();
@@ -376,7 +389,7 @@ async function startServer() {
       configured: isAdminConfigured(),
       authenticated: Boolean(session),
       email: session ? session.email : null,
-      adminEmailHint: STAFF_ADMIN_EMAIL,
+      adminEmailHint: getAdminEmail(),
     });
   });
 
@@ -387,11 +400,12 @@ async function startServer() {
       return;
     }
 
+    const adminEmail = getAdminEmail();
     const email = sanitizeText(req.body?.email, 120).toLowerCase();
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
 
-    if (!constantTimeCompareStrings(email, STAFF_ADMIN_EMAIL)) {
-      res.status(400).json({ error: `Authorized staff email must be ${STAFF_ADMIN_EMAIL}.` });
+    if (!constantTimeCompareStrings(email, adminEmail)) {
+      res.status(400).json({ error: `Authorized staff email must be ${adminEmail}.` });
       return;
     }
 
@@ -401,12 +415,12 @@ async function startServer() {
     }
 
     claimedPasswordHash = hashPasswordScrypt(password);
-    const token = createStaffSession(STAFF_ADMIN_EMAIL);
+    const token = createStaffSession(adminEmail);
     setSessionCookie(res, token);
 
     res.status(201).json({
       authenticated: true,
-      email: STAFF_ADMIN_EMAIL,
+      email: adminEmail,
       token,
     });
   });
@@ -436,12 +450,13 @@ async function startServer() {
     }
 
     clearFailedAttempts(ip);
-    const token = createStaffSession(STAFF_ADMIN_EMAIL);
+    const adminEmail = getAdminEmail();
+    const token = createStaffSession(adminEmail);
     setSessionCookie(res, token);
 
     res.json({
       authenticated: true,
-      email: STAFF_ADMIN_EMAIL,
+      email: adminEmail,
       token,
     });
   });

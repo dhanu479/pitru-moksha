@@ -52,7 +52,7 @@ const GALLERY_CATEGORY_MAP: Record<
 
 const StaffLoginScreen: React.FC = () => {
   const { navigate, staffAuth, loginStaff, setupStaffPassword } = useApp();
-  const [email, setEmail] = useState(staffAuth.adminEmailHint || 'admin@antimayatre.in');
+  const [email, setEmail] = useState(staffAuth.adminEmailHint || 'dhananjaya.m.r479@gmail.com');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -154,7 +154,7 @@ const StaffLoginScreen: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@antimayatre.in"
+                placeholder="dhananjaya.m.r479@gmail.com"
                 className="w-full rounded border border-outline/30 bg-primary px-4 py-2.5 font-body text-sm text-on-primary placeholder:text-brushed-silver/50 focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
               />
             </label>
@@ -408,7 +408,7 @@ const AuthenticatedStaffDashboard: React.FC = () => {
             </button>
             <div className="hidden md:flex items-center pl-4 border-l border-outline/30 whitespace-nowrap shrink-0">
               <span className="font-body text-sm text-on-primary">
-                {staffAuth.email || 'admin@antimayatre.in'}
+                {staffAuth.email || 'dhananjaya.m.r479@gmail.com'}
               </span>
             </div>
             <button

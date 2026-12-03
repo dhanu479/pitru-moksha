@@ -168,7 +168,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     configured: true,
     authenticated: false,
     email: null,
-    adminEmailHint: 'admin@antimayatre.in',
+    adminEmailHint: 'dhananjaya.m.r479@gmail.com',
   });
 
   // Remove any legacy unauthenticated customer enquiries cached in localStorage
@@ -251,7 +251,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           configured: true,
           authenticated: false,
           email: null,
-          adminEmailHint: 'admin@antimayatre.in',
+          adminEmailHint: 'dhananjaya.m.r479@gmail.com',
         });
         return;
       }
@@ -264,7 +264,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         adminEmailHint:
           typeof data.adminEmailHint === 'string'
             ? data.adminEmailHint
-            : 'admin@antimayatre.in',
+            : 'dhananjaya.m.r479@gmail.com',
       });
     } catch {
       setStaffAuth((prev) => ({

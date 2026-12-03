@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Admin Dashboard — Antima Yatre (ಅಂತಿಮ ಯಾತ್ರೆ)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e9106aa846328f88===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-royal-midnight': '#0C1B33',
+        'celestial-navy': '#162D50',
+        'serene-alabaster': '#F7F9FC',
+        'brushed-silver': '#B8C4D4',
+        'soft-mist-silver': '#E6ECF2',
+        'diya-warm-gold': '#D4A853',
+        'pure-pearl-white': '#FFFFFF',
+        'charcoal-ink': '#141E30',
+        'primary': '#0C1B33',
+        'on-primary': '#FFFFFF',
+        'secondary': '#D4A853',
+        'on-secondary': '#0C1B33',
+        'surface': '#F7F9FC',
+        'on-surface': '#141E30',
+        'on-surface-variant': '#394761',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#E6ECF2',
+        'surface-dark': '#162D50',
+        'on-surface-dark': '#FFFFFF',
+        'outline': '#B8C4D4',
+        'outline-variant': '#E6ECF2',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'warning': '#7B5804',
+        'on-warning': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'kannada-title': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'kannada-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '300ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Playfair:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Staff Portal Header -->
+  <header class="sticky top-0 z-50 bg-primary text-on-primary border-b border-outline/20">
+    <div class="max-w-7xl mx-auto px-md lg:px-lg h-20 flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCegSobdIY4DmEPFuLKSbpzQxXPzIcoVSf0GzfzXgSFD7U-TF0LMv0HO19ENZOIlmnf5_oQLPral7GI1anIIcRQGnJYauO9G23O8v9-5Fukr6eUhBVfbD1jxSHkT-YkX53xM_bgKI625L8AUSzlTtO8xHTVvqRpdZDqrA8iU28plGgP_czHR3RTM4BCkcN9HEVqRExqd928cbJZYy5u7kzf6qpbrcOKi7aWEOYZt_-I4wCrLeDOTiVqg" alt="Antima Yatre Emblem" class="w-12 h-12 rounded-full object-cover object-center border border-secondary/60 bg-primary" data-stitch-original-src="1769398063f324e6===../../uploads/cter-a39bda.png">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-primary leading-tight" data-design-text-token="title-lg">ANTIMA YATRE · Staff Portal</span>
+          <span class="font-body text-label-sm text-secondary" data-design-text-token="label-sm">ಅಂತಿಮ ಯಾತ್ರೆ · Operations &amp; Enquiries</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <a href="../home/HomePage.html" class="font-body text-label-lg text-brushed-silver hover:text-secondary flex items-center gap-xs">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg">Public Website</span>
+        </a>
+        <div class="flex items-center gap-sm pl-md border-l border-outline/30">
+          <span class="font-body text-body-sm text-on-primary" data-design-text-token="body-sm">Coordinator: Arvind Hegde</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-xl">
+    <div class="max-w-7xl mx-auto px-md lg:px-lg flex flex-col gap-xl">
+      <!-- Top Summary Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+        <div class="bg-surface-container-low border border-outline rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Active Enquiries Today</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">14</span>
+        </div>
+        <div class="bg-surface-container-low border border-outline rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pending Coordinator Call</span>
+          <span class="font-headline text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">3</span>
+        </div>
+        <div class="bg-surface-container-low border border-outline rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dispatched Teams</span>
+          <span class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">8</span>
+        </div>
+        <div class="bg-surface-dark text-on-surface-dark border border-outline/30 rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-body text-label-sm text-secondary" data-design-text-token="label-sm">Active Services Listed</span>
+          <span class="font-headline text-headline-lg text-on-surface-dark tabular-nums" data-design-text-token="headline-lg">12</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs for Staff Controls -->
+      <div class="flex flex-wrap items-center gap-sm border-b border-outline pb-md" role="tablist" aria-label="Admin sections">
+        <button type="button" data-admin-tab="enquiries" class="px-md py-2 rounded bg-primary text-on-primary font-body font-semibold text-label-lg">Enquiries &amp; Status</button>
+        <button type="button" data-admin-tab="services" class="px-md py-2 rounded bg-surface-container-low border border-outline text-on-surface font-body font-semibold text-label-lg hover:bg-surface-container">Service Info &amp; Gallery</button>
+        <button type="button" data-admin-tab="contacts" class="px-md py-2 rounded bg-surface-container-low border border-outline text-on-surface font-body font-semibold text-label-lg hover:bg-surface-container">Contact Details</button>
+      </div>
+
+      <!-- Panel 1: Enquiries Table -->
+      <section data-admin-panel="enquiries" class="flex flex-col gap-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Family Enquiries</h1>
+          <div class="flex items-center gap-sm">
+            <input type="search" placeholder="Search by name, ID, or area..." class="rounded border border-outline bg-surface-container-low px-md py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <!-- COMPONENT: table-interactive -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-surface-container-low border border-outline rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container border-b border-outline">
+                <th scope="col" class="px-md py-3 font-body font-semibold text-label-lg text-on-surface">ID</th>
+                <th scope="col" class="px-md py-3 font-body font-semibold text-label-lg text-on-surface">Customer &amp; Phone</th>
+                <th scope="col" class="px-md py-3 font-body font-semibold text-label-lg text-on-surface">Required Service</th>
+                <th scope="col" class="px-md py-3 font-body font-semibold text-label-lg text-on-surface">Tradition</th>
+                <th scope="col" class="px-md py-3 font-body font-semibold text-label-lg text-on-surface">Location</th>
+                <th scope="col" class="px-md py-3 font-body font-semibold text-label-lg text-on-surface">Status</th>
+                <th scope="col" class="px-md py-3 font-body font-semibold text-label-lg text-on-surface text-right">Update</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface">
+                <td class="px-md py-3 font-body text-body-sm text-on-surface tabular-nums">#AY-2048</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface">
+                  <div class="font-semibold">Raghavendra Rao</div>
+                  <div class="text-on-surface-variant tabular-nums">+91 98451 22310</div>
+                </td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">Freezer Box &amp; South Indian Pandith Ji</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">South Indian</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">Jayanagar 4th Block</td>
+                <td class="px-md py-3">
+                  <select aria-label="Status for #AY-2048" class="rounded-full border border-outline bg-surface-container-low px-sm py-1 text-label-sm font-semibold text-on-surface">
+                    <option selected>Pending Call</option>
+                    <option>Coordinator Assigned</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                  </select>
+                </td>
+                <td class="px-md py-3 text-right">
+                  <button type="button" class="px-sm py-1.5 rounded bg-secondary text-on-secondary font-body font-semibold text-label-sm hover:opacity-90">Save</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface">
+                <td class="px-md py-3 font-body text-body-sm text-on-surface tabular-nums">#AY-2047</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface">
+                  <div class="font-semibold">Meenakshi Sharma</div>
+                  <div class="text-on-surface-variant tabular-nums">+91 97390 44128</div>
+                </td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">Decorated Ambulance &amp; Ghee Wood Cremation</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">North Indian</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">Whitefield</td>
+                <td class="px-md py-3">
+                  <select aria-label="Status for #AY-2047" class="rounded-full border border-outline bg-surface-container-low px-sm py-1 text-label-sm font-semibold text-on-surface">
+                    <option>Pending Call</option>
+                    <option selected>Coordinator Assigned</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                  </select>
+                </td>
+                <td class="px-md py-3 text-right">
+                  <button type="button" class="px-sm py-1.5 rounded bg-secondary text-on-secondary font-body font-semibold text-label-sm hover:opacity-90">Save</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface">
+                <td class="px-md py-3 font-body text-body-sm text-on-surface tabular-nums">#AY-2046</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface">
+                  <div class="font-semibold">Suresh Kulkarni</div>
+                  <div class="text-on-surface-variant tabular-nums">+91 99001 87542</div>
+                </td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">Pallakki (ಪಲ್ಲಕ್ಕಿ) &amp; Electric Cremation</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">South Indian</td>
+                <td class="px-md py-3 font-body text-body-sm text-on-surface-variant">Malleswaram</td>
+                <td class="px-md py-3">
+                  <select aria-label="Status for #AY-2046" class="rounded-full border border-outline bg-surface-container-low px-sm py-1 text-label-sm font-semibold text-on-surface">
+                    <option>Pending Call</option>
+                    <option>Coordinator Assigned</option>
+                    <option selected>In Progress</option>
+                    <option>Completed</option>
+                  </select>
+                </td>
+                <td class="px-md py-3 text-right">
+                  <button type="button" class="px-sm py-1.5 rounded bg-secondary text-on-secondary font-body font-semibold text-label-sm hover:opacity-90">Save</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Panel 2: Edit Service Info & Gallery -->
+      <section data-admin-panel="services" class="hidden flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Edit Service Info &amp; Gallery</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div class="bg-surface-container-low border border-outline rounded-md p-lg flex flex-col gap-md">
+            <h3 class="font-headline text-headline-sm text-on-surface">Update Service Description</h3>
+            <label class="flex flex-col gap-xs">
+              <span class="font-body font-semibold text-label-lg text-on-surface">Select Service</span>
+              <select class="w-full rounded border border-outline bg-surface-container-low px-md py-2 font-body text-body-md">
+                <option>Pallakki (ಪಲ್ಲಕ್ಕಿ)</option>
+                <option>Freezer Box</option>
+                <option>Decorated Ambulance</option>
+                <option>Ghee Wood Cremation</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span class="font-body font-semibold text-label-lg text-on-surface">Description (English)</span>
+              <textarea rows="3" class="w-full rounded border border-outline bg-surface-container-low px-md py-2 font-body text-body-sm">Traditional ceremonial palanquin decorated with fresh flowers for dignified final processions.</textarea>
+            </label>
+            <button type="button" class="self-start px-lg py-2.5 rounded bg-secondary text-on-secondary font-body font-semibold text-label-lg">Update Service Info</button>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline rounded-md p-lg flex flex-col gap-md">
+            <h3 class="font-headline text-headline-sm text-on-surface">Manage Gallery Images</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Upload calm, respectful photographs for Transportation, Pooja Materials, Pallakki, or Cremation Facilities.</p>
+            <label class="flex flex-col gap-xs">
+              <span class="font-body font-semibold text-label-lg text-on-surface">Gallery Category</span>
+              <select class="w-full rounded border border-outline bg-surface-container-low px-md py-2 font-body text-body-md">
+                <option>Pallakki Decorations</option>
+                <option>Transportation</option>
+                <option>Pooja Materials</option>
+                <option>Cremation Facilities</option>
+              </select>
+            </label>
+            <input type="file" accept="image/*" class="font-body text-body-sm text-on-surface-variant">
+            <button type="button" class="self-start px-lg py-2.5 rounded bg-secondary text-on-secondary font-body font-semibold text-label-lg">Add to Gallery</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Manage Contact Details -->
+      <section data-admin-panel="contacts" class="hidden flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Manage Public Contact Details</h2>
+        <div class="bg-surface-container-low border border-outline rounded-md p-xl max-w-2xl flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-body font-semibold text-label-lg text-on-surface">Primary 24/7 Helpline Number</span>
+            <input type="tel" value="+91 99459 96631" class="w-full rounded border border-outline bg-surface-container-low px-md py-2.5 font-body text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body font-semibold text-label-lg text-on-surface">WhatsApp Support Number</span>
+            <input type="tel" value="+91 63605 58941" class="w-full rounded border border-outline bg-surface-container-low px-md py-2.5 font-body text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-body font-semibold text-label-lg text-on-surface">Google Maps Share URL</span>
+            <input type="url" value="https://maps.app.goo.gl/463ZdoH7Rk3GiVu3A?g_st=aw" class="w-full rounded border border-outline bg-surface-container-low px-md py-2.5 font-body text-body-sm">
+          </label>
+          <button type="button" class="self-start px-xl py-3 rounded bg-secondary text-on-secondary font-body font-semibold text-label-lg">Save Contact Settings</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[data-admin-tab]');
+      const panels = document.querySelectorAll('[data-admin-panel]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-admin-tab');
+          tabs.forEach((t) => {
+            const active = t.getAttribute('data-admin-tab') === target;
+            t.classList.toggle('bg-primary', active);
+            t.classList.toggle('text-on-primary', active);
+            t.classList.toggle('bg-surface-container-low', !active);
+            t.classList.toggle('text-on-surface', !active);
+          });
+          panels.forEach((p) => {
+            const show = p.getAttribute('data-admin-panel') === target;
+            p.classList.toggle('hidden', !show);
+            p.classList.toggle('flex', show);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

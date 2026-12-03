@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-royal-midnight: #0C1B33;
+  --color-celestial-navy: #162D50;
+  --color-serene-alabaster: #F7F9FC;
+  --color-brushed-silver: #B8C4D4;
+  --color-soft-mist-silver: #E6ECF2;
+  --color-diya-warm-gold: #D4A853;
+  --color-pure-pearl-white: #FFFFFF;
+  --color-charcoal-ink: #141E30;
+
+  --color-primary: #0C1B33;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #D4A853;
+  --color-on-secondary: #0C1B33;
+  --color-surface: #F7F9FC;
+  --color-on-surface: #141E30;
+  --color-on-surface-variant: #394761;
+  --color-surface-container-low: #FFFFFF;
+  --color-surface-container: #E6ECF2;
+  --color-surface-dark: #162D50;
+  --color-on-surface-dark: #FFFFFF;
+  --color-outline: #B8C4D4;
+  --color-outline-variant: #E6ECF2;
+  --color-success: #1B5E20;
+  --color-on-success: #FFFFFF;
+  --color-warning: #7B5804;
+  --color-on-warning: #FFFFFF;
+  --color-error: #93000A;
+  --color-on-error: #FFFFFF;
+
+  --font-display: "Playfair", "Noto Sans Kannada", Georgia, serif;
+  --font-headline: "Playfair", "Noto Sans Kannada", Georgia, serif;
+  --font-title: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, sans-serif;
+
+  --spacing-section: 4rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
